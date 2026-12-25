@@ -5,6 +5,8 @@
     <% var startYear = (theme.copyright && theme.copyright.start_year) ? theme.copyright.start_year : new Date().getFullYear() %>
     <%= startYear >= endYear ? endYear : startYear + "-" + endYear %>
     <%= config.author || config.title %>
+    &nbsp;|&nbsp;
+    <a href="mailto:wanghao@chinavision.cv">Contact me</a>
   </div>
   <div class="footer-right">
     <nav>
