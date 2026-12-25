@@ -1,0 +1,11 @@
+<div class="category-card">
+  <img src="<%- url_for('/assets/images/square.webp') %>" class="card-background" alt="category background">
+  <div class="card-content">
+    <div class="icon">
+      <i class="newspaper icon"></i>
+    </div>
+    <h3 class="category-name">分类「<%= page.category %>」下的文章</h3>
+  </div>
+</div>
+
+<%- partial('_partial/article-list') %>

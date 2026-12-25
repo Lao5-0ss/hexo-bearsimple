@@ -1,0 +1,126 @@
+<%
+  var pageTitle = config.title;
+  if (is_post() || is_page()) {
+    pageTitle = (page.title ? page.title + ' - ' : '') + config.title;
+  } else if (is_archive()) {
+    pageTitle = '归档' + (page.year ? ' ' + page.year : '') + ' - ' + config.title;
+  } else if (is_category()) {
+    pageTitle = '分类：' + page.category + ' - ' + config.title;
+  } else if (is_tag()) {
+    pageTitle = '标签：' + page.tag + ' - ' + config.title;
+  }
+  var pageDesc = (page.description || page.excerpt || config.description || '').replace(/<[^>]+>/g, '').trim().slice(0, 160);
+%>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1">
+  <meta name="renderer" content="webkit">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0,user-scalable=no, viewport-fit=cover" />
+  <% if (theme.favicon) { %>
+  <link rel="shortcut icon" href="<%- url_for(theme.favicon) %>" />
+  <% } %>
+
+  <title><%= pageTitle %></title>
+  <meta name="author" content="<%= config.author %>" />
+  <meta name="description" content="<%= pageDesc %>" />
+  <meta property="og:title" content="<%= pageTitle %>" />
+  <meta property="og:description" content="<%= pageDesc %>" />
+  <meta property="og:site_name" content="<%= config.title %>" />
+  <meta property="og:type" content="<%= (is_post() || is_page()) ? 'article' : 'website' %>" />
+
+  <script src="<%- url_for('/assets/js/jquery.min.js') %>"></script>
+  <link href="<%- url_for('/assets/css/bearsimple.min.css') %>" rel="stylesheet">
+  <link href="<%- url_for('/assets/vendors/fomantic-ui/semantic.min.css') %>" rel="stylesheet">
+  <link href="<%- url_for('/assets/css/modules/global_custom.min.css') %>" rel="stylesheet">
+  <link href="<%- url_for('/assets/vendors/fontawesome/all.min.css') %>" rel="stylesheet">
+  <link href="<%- url_for('/assets/vendors/fontawesome/v4-shims.min.css') %>" rel="stylesheet">
+  <link href="<%- url_for('/assets/css/lxgw/style.css') %>" rel="stylesheet">
+  <link href="<%- url_for('/assets/vendors/menu/menu.min.css') %>" rel="stylesheet">
+  <% if (theme.post && theme.post.lightbox) { %>
+  <link href="<%- url_for('/assets/vendors/fancybox/fancybox.min.css') %>" rel="stylesheet">
+  <% } %>
+  <% if (theme.sidebar && theme.sidebar.toc && (is_post() || is_page())) { %>
+  <link href="<%- url_for('/assets/vendors/menutree/menutree.min.css') %>" rel="stylesheet">
+  <% } %>
+  <link href="<%- url_for('/assets/css/hexo-adapt.css') %>" rel="stylesheet">
+  <script src="<%- url_for('/assets/js/toastr.min.js') %>"></script>
+
+  <style>
+    #bearnavbar {
+      margin-top: 15px;
+      --sm-navbar-z-index: 100;
+      border-radius: 8px;
+      --sm-navbar-sticky-top-offset: 0;
+    }
+    .sm-nav-link,
+    .sm-sub-link {
+      background: none !important;
+    }
+    .sm-nav-link:hover,
+    .sm-nav-link:active,
+    .sm-nav-link.sm-expanded,
+    .sm-sub-link:hover,
+    .sm-sub-link:active,
+    .sm-sub-link.sm-expanded {
+      color: #EF711D !important;
+    }
+    .sm-nav-link--split.sm-sub-toggler::after,
+    .sm-sub-link--split.sm-sub-toggler::after {
+      color: gray;
+    }
+    a {
+      color: #000000;
+    }
+    .bearmargin {
+      margin: auto !important;
+    }
+    .button > .hidden {
+      display: block !important;
+    }
+    .body_container {
+      background-color: rgba(255, 255, 255, 0.9);
+      <% if (theme.layout && theme.layout.global_shadow) { %>
+      box-shadow: 0 0 20px 6px rgba(0, 0, 0, .12), 0 0 20px 6px rgba(0, 0, 0, .12);
+      <% } %>
+    }
+    <% if (theme.layout && theme.layout.background) { %>
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -999;
+      background-image: url(<%- url_for(theme.layout.background) %>) !important;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: cover;
+    }
+    [data-theme="dark"] body::before {
+      filter: invert(1) hue-rotate(180deg);
+    }
+    <% } %>
+  </style>
+
+  <script>
+    window['setting'] = {
+      siteUrl: "<%- url_for('/') %>",
+      searchUrl: "<%- url_for('/search.json') %>",
+      darkmode: "<%= (theme.controls && theme.controls.darkmode) ? 'true' : 'false' %>",
+      darkmodetype: "",
+      logo_type: "<%= (theme.header && theme.header.type) || 'text' %>",
+      darkmode_logo: "<%- (theme.header && theme.header.image_dark) ? url_for(theme.header.image_dark) : '' %>",
+      Mournmode: "false",
+      readprocess: "<%= (theme.layout && theme.layout.read_progress) ? 'true' : 'false' %>",
+      Top: "<%= (theme.controls && theme.controls.back_to_top) ? 'true' : 'false' %>"
+    };
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>

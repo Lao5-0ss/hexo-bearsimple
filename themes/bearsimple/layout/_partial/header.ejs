@@ -1,0 +1,102 @@
+<div id="header">
+  <div class="site-name">
+    <% if (theme.header && theme.header.search) { %>
+    <form name="pcsearch" role="search" method="get" id="searchform1">
+      <div class="bearmargin" style="float:right;">
+        <div class="ui category search">
+          <div class="ui large icon input pc">
+            <input class="prompt" id="pcsearch" type="text" name="s" placeholder="输入关键词实时搜索" autocomplete="off">
+            <i class="search link icon"></i>
+          </div>
+        </div>
+      </div>
+    </form>
+    <% } %>
+
+    <% if (theme.header && theme.header.type === 'image' && theme.header.image_light) { %>
+      <a id="logo" href="<%- url_for('/') %>">
+        <img id="sitelogo" width="250" height="70" src="<%- url_for(theme.header.image_light) %>" alt="<%= config.title %>">
+      </a>
+      <p class="description"></p>
+    <% } else { %>
+      <a id="logo" href="<%- url_for('/') %>"><%= (theme.header && theme.header.text) ? theme.header.text : config.title %></a>
+      <% var descText = (theme.header && theme.header.description) ? theme.header.description : config.description; %>
+      <% if (descText) { %>
+      <p class="description"><%= descText %></p>
+      <% } %>
+    <% } %>
+  </div>
+</div>
+
+<div class="navbar_e">
+  <nav id="bearnavbar" class="sm-navbar <%= (theme.menu && theme.menu.sticky) ? 'sm-navbar--sticky-top ' : '' %>sm-navbar--offcanvas-left">
+    <span></span>
+    <span class="sm-toggler-state" id="sm-toggler-state-1"></span>
+    <div class="sm-toggler">
+      <a class="sm-toggler-anchor sm-toggler-anchor--show" href="#sm-toggler-state-1" role="button" aria-label="Open">
+        <span class="sm-toggler-icon sm-toggler-icon--show"></span>
+      </a>
+      <a class="sm-toggler-anchor sm-toggler-anchor--hide" href="#" role="button" aria-label="Close">
+        <span class="sm-toggler-icon sm-toggler-icon--hide"></span>
+      </a>
+    </div>
+
+    <a class="sm-offcanvas-overlay" href="#" aria-hidden="true" tabindex="-1"></a>
+
+    <div class="sm-offcanvas">
+      <div class="sm-hide-large" style="display: flex; align-items: center; justify-content: space-between" aria-hidden="true">
+        <h1 class="sm-brand">导航</h1>
+        <div class="sm-toggler">
+          <a class="sm-toggler-anchor sm-toggler-anchor--hide" href="#" role="button" tabindex="-1">
+            <span class="sm-toggler-icon sm-toggler-icon--hide"></span>
+          </a>
+        </div>
+      </div>
+
+      <ul class="sm-nav">
+        <li class="sm-nav-item">
+          <a class="sm-nav-link<%= is_home() ? ' current' : '' %>" href="<%- url_for('/') %>">首页</a>
+        </li>
+
+        <% if (theme.menu && theme.menu.show_categories && site.categories.length) { %>
+        <li class="sm-nav-item">
+          <a class="sm-nav-link sm-sub-toggler<%= is_category() ? ' current' : '' %>">分类</a>
+          <ul class="sm-sub">
+            <%
+              var topCats = site.categories.filter(function(c) { return !c.parent; });
+              topCats.forEach(function(cat) {
+                var children = site.categories.filter(function(c) { return c.parent === cat._id; });
+            %>
+              <% if (!children.length) { %>
+              <li class="sm-sub-item">
+                <a class="sm-sub-link<%= (is_category() && page.category === cat.name) ? ' current' : '' %>" href="<%- url_for(cat.path) %>"><%= cat.name %></a>
+              </li>
+              <% } else { %>
+              <li class="sm-sub-item">
+                <a class="sm-sub-link sm-sub-link--split<%= (is_category() && page.category === cat.name) ? ' current' : '' %>" href="<%- url_for(cat.path) %>"><%= cat.name %></a><button class="sm-sub-link sm-sub-link--split sm-sub-toggler" aria-label="Toggle"></button>
+                <ul class="sm-sub">
+                  <% children.forEach(function(child) { %>
+                  <li class="sm-sub-item">
+                    <a class="sm-sub-link<%= (is_category() && page.category === child.name) ? ' current' : '' %>" href="<%- url_for(child.path) %>"><%= child.name %></a>
+                  </li>
+                  <% }); %>
+                </ul>
+              </li>
+              <% } %>
+            <% }); %>
+          </ul>
+        </li>
+        <% } %>
+
+        <% if (theme.menu && theme.menu.items) { %>
+          <% theme.menu.items.forEach(function(item) { %>
+            <% if (item.url === '/') return; %>
+            <li class="sm-nav-item">
+              <a class="sm-nav-link<%= bs_is_active_menu(item.url) ? ' current' : '' %>" href="<%- url_for(item.url) %>"<% if (item.target) { %> target="<%= item.target %>"<% } %>><%= item.name %></a>
+            </li>
+          <% }); %>
+        <% } %>
+      </ul>
+    </div>
+  </nav>
+</div>

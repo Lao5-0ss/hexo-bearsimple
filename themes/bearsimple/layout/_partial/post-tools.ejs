@@ -1,0 +1,117 @@
+<script>
+$(function() {
+  var toggleMenu = document.getElementById('toggle-menu');
+  var dropdownMenu = document.getElementById('dropdown-menu');
+  if (!toggleMenu || !dropdownMenu) return;
+
+  toggleMenu.addEventListener('click', function() {
+    dropdownMenu.classList.toggle('show');
+  });
+
+  window.addEventListener('click', function(event) {
+    if (!event.target.closest('.article-actions')) {
+      dropdownMenu.classList.remove('show');
+    }
+  });
+
+  window.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      dropdownMenu.classList.remove('show');
+    }
+  });
+
+  var fontSwitch1 = document.getElementById('article_change_m');
+  var fontSwitch2 = document.getElementById('article_change_k');
+  var fontSwitch3 = document.getElementById('article_change_xlwk');
+
+  var updateFontCheckmark = function(selectedButton) {
+    document.querySelectorAll('#article_change_m, #article_change_k, #article_change_xlwk').forEach(function(btn) {
+      btn.classList.remove('active');
+    });
+    if (selectedButton) selectedButton.classList.add('active');
+  };
+
+  if (fontSwitch1) {
+    fontSwitch1.addEventListener('click', function() {
+      $('.post-content').removeClass('article_font_xlwk article_font');
+      localStorage.setItem('article_font', 'm');
+      updateFontCheckmark(fontSwitch1);
+    });
+  }
+  if (fontSwitch2) {
+    fontSwitch2.addEventListener('click', function() {
+      $('.post-content').addClass('article_font').removeClass('article_font_xlwk');
+      localStorage.setItem('article_font', 'k');
+      updateFontCheckmark(fontSwitch2);
+    });
+  }
+  if (fontSwitch3) {
+    fontSwitch3.addEventListener('click', function() {
+      $('.post-content').removeClass('article_font').addClass('article_font_xlwk');
+      localStorage.setItem('article_font', 'xlwk');
+      updateFontCheckmark(fontSwitch3);
+    });
+  }
+
+  var savedFont = localStorage.getItem('article_font') || 'm';
+  if (savedFont === 'k') {
+    $('.post-content').addClass('article_font');
+    updateFontCheckmark(fontSwitch2);
+  } else if (savedFont === 'xlwk') {
+    $('.post-content').addClass('article_font_xlwk');
+    updateFontCheckmark(fontSwitch3);
+  } else {
+    updateFontCheckmark(fontSwitch1);
+  }
+
+  var sizeSmall = document.getElementById('text-size-small');
+  var sizeMedium = document.getElementById('text-size-medium');
+  var sizeLarge = document.getElementById('text-size-large');
+
+  var updateSizeCheckmark = function(selectedButton) {
+    document.querySelectorAll('#text-size-small, #text-size-medium, #text-size-large').forEach(function(btn) {
+      btn.classList.remove('active');
+    });
+    if (selectedButton) selectedButton.classList.add('active');
+  };
+
+  var postContent = document.getElementById('post-content');
+  if (sizeSmall && postContent) {
+    sizeSmall.addEventListener('click', function() {
+      postContent.style.fontSize = '16.369px';
+      localStorage.setItem('text_size', 'small');
+      updateSizeCheckmark(sizeSmall);
+    });
+  }
+  if (sizeMedium && postContent) {
+    sizeMedium.addEventListener('click', function() {
+      postContent.style.fontSize = '18.82px';
+      localStorage.setItem('text_size', 'medium');
+      updateSizeCheckmark(sizeMedium);
+    });
+  }
+  if (sizeLarge && postContent) {
+    sizeLarge.addEventListener('click', function() {
+      postContent.style.fontSize = '21.28px';
+      localStorage.setItem('text_size', 'large');
+      updateSizeCheckmark(sizeLarge);
+    });
+  }
+
+  var savedSize = localStorage.getItem('text_size');
+  if (savedSize && postContent) {
+    if (savedSize === 'small') {
+      postContent.style.fontSize = '16.369px';
+      updateSizeCheckmark(sizeSmall);
+    } else if (savedSize === 'medium') {
+      postContent.style.fontSize = '18.82px';
+      updateSizeCheckmark(sizeMedium);
+    } else if (savedSize === 'large') {
+      postContent.style.fontSize = '21.28px';
+      updateSizeCheckmark(sizeLarge);
+    }
+  } else {
+    updateSizeCheckmark(sizeSmall);
+  }
+});
+</script>

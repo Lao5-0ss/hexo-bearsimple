@@ -1,0 +1,79 @@
+<% var cardMode = (theme.layout && theme.layout.article_card) || 'pic'; %>
+
+<% if (page.posts && page.posts.length) { %>
+  <% page.posts.forEach(function(post) { %>
+    <% if (cardMode === 'simple') { %>
+    <div class="simple-article-item">
+      <h2 class="simple-article-title">
+        <a href="<%- url_for(post.path) %>"><%= post.title || '无标题' %></a>
+      </h2>
+      <div class="simple-article-excerpt">
+        <%= bs_excerpt(post, 150) %>
+      </div>
+      <div class="simple-article-meta">
+        <span class="meta-item"><i class="fas fa-calendar-alt"></i> <%= date(post.date, 'YYYY-MM-DD') %></span>
+        <% if (post.categories && post.categories.length) { %>
+        <span class="meta-item"><i class="fas fa-folder"></i> <a href="<%- url_for(post.categories.data[0].path) %>"><%= post.categories.data[0].name %></a></span>
+        <% } %>
+        <span class="meta-item"><i class="fas fa-pen"></i> <%= bs_post_words(post) %> 字</span>
+      </div>
+    </div>
+    <% } else { %>
+    <div class="pic-article-card">
+      <div class="pic-article-cover">
+        <a href="<%- url_for(post.path) %>">
+          <img src="<%- bs_cover(post) %>" alt="<%= post.title || '封面' %>" loading="lazy">
+        </a>
+      </div>
+      <div class="pic-article-content">
+        <h2 class="pic-article-title">
+          <a href="<%- url_for(post.path) %>"><%= post.title || '无标题' %></a>
+        </h2>
+        <div class="pic-article-excerpt">
+          <%= bs_excerpt(post, 130) %>
+        </div>
+        <div class="pic-article-meta">
+          <span class="pic-meta-item"><i class="fas fa-calendar-alt"></i> <%= date(post.date, 'YYYY-MM-DD') %></span>
+          <% if (post.categories && post.categories.length) { %>
+          <span class="pic-meta-item"><i class="fas fa-folder"></i> <a href="<%- url_for(post.categories.data[0].path) %>"><%= post.categories.data[0].name %></a></span>
+          <% } %>
+          <span class="pic-meta-item"><i class="fas fa-pen"></i> <%= bs_post_words(post) %> 字</span>
+        </div>
+      </div>
+    </div>
+    <% } %>
+  <% }); %>
+<% } else { %>
+  <article class="post">
+    <center><h2>这里暂时没有文章~</h2></center>
+  </article>
+<% } %>
+
+<% if (page.total && page.total > 1) { %>
+  <% if (theme.layout && theme.layout.pagination_style == 2) { %>
+  <nav class="page-navigator">
+    <%- paginator({
+      prev_text: '<i class="arrow left icon"></i>上一页',
+      next_text: '<i class="arrow right icon"></i>下一页',
+      escape: false
+    }) %>
+  </nav>
+  <% } else { %>
+  <div class="ui labels" style="margin-top:30px">
+    <div style="text-align:center">
+      <% if (page.prev) { %>
+        <a class="ui large label" href="<%- url_for(page.prev_link) %>">上一页</a>
+      <% } %>
+      <% for (var i = 1; i <= page.total; i++) { %>
+        <%
+          var pUrl = i === 1 ? url_for(page.base || '/') : url_for((page.base || '/') + config.pagination_dir + '/' + i + '/');
+        %>
+        <a class="ui <%= i === page.current ? 'black ' : '' %>large label" href="<%- pUrl %>"><%= i %></a>
+      <% } %>
+      <% if (page.next) { %>
+        <a class="ui large label" style="margin-top:5px" href="<%- url_for(page.next_link) %>">下一页</a>
+      <% } %>
+    </div>
+  </div>
+  <% } %>
+<% } %>

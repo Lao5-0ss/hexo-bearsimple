@@ -1,0 +1,248 @@
+<div class="<%= (theme.layout && theme.layout.style == 2) ? 'hidden ' : '' %>pure-u-1-4 hidden_mid_and_down">
+  <aside id="sidebar" class="sidebar">
+
+    <% if (theme.sidebar && theme.sidebar.toc && (is_post() || is_page())) { %>
+    <div class="recent-menutree-card bsmenutree" style="display:none">
+      <div class="card-header">
+        <i class="list alternate outline icon"></i>
+        文章目录
+      </div>
+      <div class="card-body">
+        <span id="menutree"></span>
+      </div>
+    </div>
+    <% } %>
+
+    <% if (theme.sidebar && theme.sidebar.author && theme.sidebar.author.enable) { %>
+    <div class="blogger-card">
+      <div class="blogger-top-bg"<% if (theme.sidebar.author.background) { %> style="background-image: url('<%- url_for(theme.sidebar.author.background) %>');"<% } %>></div>
+
+      <div class="blogger-header">
+        <img src="<%- url_for(theme.sidebar.author.avatar || '/assets/images/gravatar.jpg') %>" class="blogger-avatar" alt="<%= theme.sidebar.author.name || config.author %>">
+        <div class="blogger-name"><%= theme.sidebar.author.name || config.author %></div>
+      </div>
+
+      <% if (theme.sidebar.author.bio) { %>
+      <div class="blogger-bio"><%= theme.sidebar.author.bio %></div>
+      <% } %>
+
+      <%
+        var social = theme.sidebar.author.social || {};
+        var hasSocial = social.github || social.weibo || social.twitter || social.telegram;
+      %>
+      <% if (hasSocial) { %>
+      <div class="blogger-social">
+        <% if (social.weibo) { %>
+          <a href="<%= social.weibo %>" target="_blank" rel="noopener noreferrer" class="social-icon" title="Weibo"><i class="fab fa-weibo"></i></a>
+        <% } %>
+        <% if (social.github) { %>
+          <a href="<%= social.github %>" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+        <% } %>
+        <% if (social.twitter) { %>
+          <a href="<%= social.twitter %>" target="_blank" rel="noopener noreferrer" class="social-icon" title="X / Twitter"><i class="fab fa-twitter"></i></a>
+        <% } %>
+        <% if (social.telegram) { %>
+          <a href="<%= social.telegram %>" target="_blank" rel="noopener noreferrer" class="social-icon" title="Telegram"><i class="fab fa-telegram"></i></a>
+        <% } %>
+      </div>
+      <% } %>
+
+      <% if (theme.sidebar.author.show_stats) { %>
+      <div class="blogger-stats">
+        <div class="stat-item">
+          <div class="stat-number"><%= site.posts.length > 99 ? '99+' : site.posts.length %></div>
+          <div class="stat-label">文章</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number"><%= site.tags.length > 99 ? '99+' : site.tags.length %></div>
+          <div class="stat-label">标签</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number"><%= site.categories.length > 99 ? '99+' : site.categories.length %></div>
+          <div class="stat-label">分类</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number"><%= site.pages.length > 99 ? '99+' : site.pages.length %></div>
+          <div class="stat-label">页面</div>
+        </div>
+      </div>
+      <% } %>
+    </div>
+    <% } %>
+
+    <% if (theme.sidebar && theme.sidebar.search) { %>
+    <form name="sidesearch" role="search" method="get" id="searchform2">
+      <div class="search-box ui category search">
+        <input class="prompt" type="text" id="sidebarsearch" name="s" placeholder="输入关键词实时搜索" autocomplete="off" />
+        <i class="search link icon"></i>
+      </div>
+    </form>
+    <% } %>
+
+    <% if (theme.sidebar && theme.sidebar.categories && site.categories.length) { %>
+    <div class="sidebar-card">
+      <div class="card-header"><i class="folder open outline icon"></i> 文章分类</div>
+      <div class="card-body">
+        <ul class="tree-view">
+          <%
+            var topCats = site.categories.filter(function(c) { return !c.parent; });
+            topCats.forEach(function(cat) {
+              var children = site.categories.filter(function(c) { return c.parent === cat._id; });
+          %>
+            <% if (!children.length) { %>
+            <li>
+              <div class="tree-node">
+                <a href="<%- url_for(cat.path) %>" class="category-link"><%= cat.name %> <span class="category-count">(<%= cat.posts.length %>)</span></a>
+              </div>
+            </li>
+            <% } else { %>
+            <li>
+              <div class="tree-node">
+                <span class="toggle-icon"></span>
+                <a href="<%- url_for(cat.path) %>" class="category-link"><%= cat.name %> <span class="category-count">(<%= cat.posts.length %>)</span></a>
+              </div>
+              <ul class="tree-view">
+                <% children.forEach(function(child) { %>
+                <li>
+                  <div class="tree-node">
+                    <a href="<%- url_for(child.path) %>" class="category-link"><%= child.name %> <span class="category-count">(<%= child.posts.length %>)</span></a>
+                  </div>
+                </li>
+                <% }); %>
+              </ul>
+            </li>
+            <% } %>
+          <% }); %>
+        </ul>
+      </div>
+    </div>
+    <script>
+      document.querySelectorAll('.toggle-icon').forEach(function (icon) {
+        icon.addEventListener('click', function () {
+          this.classList.toggle('open');
+          var subTree = this.parentElement.nextElementSibling;
+          if (subTree) subTree.classList.toggle('open');
+        });
+      });
+    </script>
+    <% } %>
+
+    <% if (theme.sidebar && theme.sidebar.recent_posts && site.posts.length) { %>
+    <% var recentLimit = theme.sidebar.recent_posts_limit || 5; %>
+    <div class="recent-posts-card">
+      <div class="card-header"><i class="newspaper icon"></i> 最近文章</div>
+      <div class="card-body">
+        <ul class="recent-posts-list">
+          <% site.posts.sort('date', -1).limit(recentLimit).forEach(function(post) { %>
+          <li>
+            <a href="<%- url_for(post.path) %>"><%= post.title || '无标题' %></a>
+            <div class="recent-posts-meta"><%= date(post.date, 'YYYY/MM/DD') %>  ·  <%= bs_post_words(post) %> 字</div>
+          </li>
+          <% }); %>
+        </ul>
+      </div>
+    </div>
+    <% } %>
+
+    <% if (theme.sidebar && theme.sidebar.tag_cloud && site.tags.length) { %>
+    <% var tagLimit = theme.sidebar.tag_cloud_limit || 30; %>
+    <div class="tag-cloud-card">
+      <div class="card-header"><i class="tags icon"></i> 文章标签</div>
+      <div class="card-body">
+        <ul class="tag-cloud-list">
+          <% site.tags.limit(tagLimit).forEach(function(tag) { %>
+          <li><a href="<%- url_for(tag.path) %>"><%= tag.name %></a></li>
+          <% }); %>
+        </ul>
+      </div>
+    </div>
+    <% } %>
+
+    <% if (theme.sidebar && theme.sidebar.countdown) { %>
+    <div class="countdown-card">
+      <div class="card-header"><i class="hourglass half icon"></i> 时光沙漏</div>
+      <div class="card-body">
+        <div class="countdown-item">
+          <div class="countdown-label">今年剩余时间</div>
+          <div class="countdown-progress">
+            <div class="countdown-progress-bar" id="year-progress"></div>
+          </div>
+          <div class="countdown-time" id="year-time"></div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-label">本月剩余时间</div>
+          <div class="countdown-progress">
+            <div class="countdown-progress-bar" id="month-progress"></div>
+          </div>
+          <div class="countdown-time" id="month-time"></div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-label">今天剩余时间</div>
+          <div class="countdown-progress">
+            <div class="countdown-progress-bar" id="day-progress"></div>
+          </div>
+          <div class="countdown-time" id="day-time"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        function updateCountdown() {
+          var now = new Date();
+          var yearEnd = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
+          var yearTotal = yearEnd - new Date(now.getFullYear(), 0, 1);
+          var yearRemaining = yearEnd - now;
+          var yearProgress = ((yearTotal - yearRemaining) / yearTotal) * 100;
+          $('#year-progress').css('width', yearProgress + '%');
+          $('#year-time').text(Math.floor(yearRemaining / (1000 * 60 * 60 * 24)) + ' 天');
+
+          var monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+          var monthTotal = monthEnd - new Date(now.getFullYear(), now.getMonth(), 1);
+          var monthRemaining = monthEnd - now;
+          var monthProgress = ((monthTotal - monthRemaining) / monthTotal) * 100;
+          $('#month-progress').css('width', monthProgress + '%');
+          $('#month-time').text(Math.floor(monthRemaining / (1000 * 60 * 60 * 24)) + ' 天');
+
+          var dayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+          var dayTotal = 24 * 60 * 60 * 1000;
+          var dayRemaining = dayEnd - now;
+          var dayProgress = ((dayTotal - dayRemaining) / dayTotal) * 100;
+          $('#day-progress').css('width', dayProgress + '%');
+          var hoursRemaining = Math.floor(dayRemaining / (1000 * 60 * 60));
+          var minutesRemaining = Math.floor((dayRemaining % (1000 * 60 * 60)) / (1000 * 60));
+          $('#day-time').text(hoursRemaining + ' 小时 ' + minutesRemaining + ' 分钟');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 60000);
+      })();
+    </script>
+    <% } %>
+
+    <% if (theme.sidebar && theme.sidebar.friend_links && theme.sidebar.friend_links.enable && theme.sidebar.friend_links.position !== 'footer') { %>
+    <div class="friend-link-card">
+      <div class="card-header">
+        <i class="linkify icon"></i>
+        <span>友情链接</span>
+      </div>
+      <div class="friend-link-card-body">
+        <% if (theme.sidebar.friend_links.items && theme.sidebar.friend_links.items.length) { %>
+        <ul class="friend-link-list">
+          <% theme.sidebar.friend_links.items.forEach(function(link) { %>
+          <li>
+            <a href="<%= link.url %>" title="<%= link.desc || link.name %>" target="_blank" rel="noopener noreferrer">
+              <%= link.name %>
+            </a>
+          </li>
+          <% }); %>
+        </ul>
+        <% } else { %>
+        <div class="empty-state">
+          <p>暂无友情链接显示</p>
+        </div>
+        <% } %>
+      </div>
+    </div>
+    <% } %>
+
+  </aside>
+</div>

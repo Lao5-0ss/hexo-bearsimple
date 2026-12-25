@@ -1,0 +1,94 @@
+<%
+  var yearsMap = {};
+  site.posts.sort('date', -1).forEach(function(post) {
+    var y = date(post.date, 'YYYY');
+    if (!yearsMap[y]) yearsMap[y] = [];
+    yearsMap[y].push(post);
+  });
+  var yearKeys = Object.keys(yearsMap).sort(function(a, b) { return Number(b) - Number(a); });
+  var palette = ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#edc948', '#b07aa1', '#ff9da7', '#9c755f', '#bab0ac'];
+  var catLabels = [];
+  var catCounts = [];
+  var catColors = [];
+  site.categories.forEach(function(cat, idx) {
+    catLabels.push(cat.name);
+    catCounts.push(cat.posts.length);
+    catColors.push(palette[idx % palette.length]);
+  });
+%>
+<div class="page-card">
+  <h2><i class="list icon"></i> 文章归档</h2>
+
+  <% if (catLabels.length) { %>
+  <div class="chart-category-title">分类统计</div>
+  <div class="chart-container">
+    <canvas id="categoryChart"></canvas>
+  </div>
+  <% } %>
+
+  <div class="archive-container">
+    <div class="archive-category-title">文章归档</div>
+    <% yearKeys.forEach(function(year, idx) { %>
+    <div class="year-group" data-year="<%= year %>">
+      <div class="year-title<%= idx === 0 ? '' : ' collapsed' %>" onclick="isCollapsed(this);">
+        <span><%= year %>年 <i class="pen icon"></i>共 <%= yearsMap[year].length %> 篇文章</span>
+      </div>
+      <div class="post-list" style="<%= idx === 0 ? '' : 'display: none;' %>">
+        <% yearsMap[year].forEach(function(post) { %>
+        <a href="<%- url_for(post.path) %>" class="post-item">
+          <span class="post-title"><%= post.title || '无标题' %></span>
+          <span class="post-date"><%= date(post.date, 'YYYY-MM-DD') %></span>
+        </a>
+        <% }); %>
+      </div>
+    </div>
+    <% }); %>
+  </div>
+</div>
+
+<script>
+function isCollapsed(element) {
+  $(element).toggleClass('collapsed').next('.post-list').slideToggle(100);
+}
+<% if (catLabels.length) { %>
+$(document).ready(function() {
+  $.getScript("<%- url_for('/assets/js/chart.umd.min.js') %>", function() {
+    var ctxEl = document.getElementById('categoryChart');
+    if (!ctxEl || typeof Chart === 'undefined') return;
+    new Chart(ctxEl.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: <%- JSON.stringify(catLabels) %>,
+        datasets: [{
+          data: <%- JSON.stringify(catCounts) %>,
+          backgroundColor: <%- JSON.stringify(catColors) %>,
+          borderWidth: 1,
+          hoverOffset: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              boxWidth: 16,
+              padding: 12,
+              font: { size: 14 }
+            }
+          },
+          tooltip: {
+            displayColors: false,
+            bodyFont: { size: 14 }
+          }
+        },
+        layout: {
+          padding: { top: 20, bottom: 20 }
+        }
+      }
+    });
+  });
+});
+<% } %>
+</script>

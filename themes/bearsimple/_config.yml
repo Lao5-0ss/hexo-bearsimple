@@ -1,0 +1,91 @@
+# BearSimple Theme for Hexo
+# Ported visually from https://github.com/Lao5-0ss/typecho-bearsimple
+
+favicon: /assets/images/default-logo.png
+
+header:
+  # text | image
+  type: text
+  # Leave empty to use Hexo site title / description
+  text: ""
+  description: ""
+  image_light: /assets/images/default-logo.png
+  image_dark: /assets/images/default-logo.png
+  search: true
+
+menu:
+  show_categories: true
+  sticky: false
+  items:
+    - name: 首页
+      url: /
+    - name: 归档
+      url: /archives/
+    - name: 标签
+      url: /tags/
+    - name: 关于
+      url: /about/
+
+layout:
+  # 1 = 3/4 content + 1/4 sidebar (BearSimple default), 2 = full width
+  style: 1
+  # pic = BearSimple cover card (.pic-article-card), simple = text card (.simple-article-item)
+  article_card: pic
+  default_cover: /assets/images/cover_new.webp
+  # 1 = Semantic-UI labels, 2 = classic page-navigator
+  pagination_style: 1
+  global_shadow: true
+  read_progress: true
+  background: ""
+
+sidebar:
+  toc: true
+  author:
+    enable: true
+    name: ""
+    avatar: /assets/images/gravatar.jpg
+    background: /assets/images/default_background.webp
+    bio: "简洁清新淡雅，让写作回归内容本身"
+    show_stats: true
+    social:
+      github: https://github.com/Lao5-0ss
+      weibo: ""
+      twitter: ""
+      telegram: ""
+  search: true
+  categories: true
+  recent_posts: true
+  recent_posts_limit: 5
+  tag_cloud: true
+  tag_cloud_limit: 30
+  countdown: true
+  friend_links:
+    enable: true
+    # sidebar | footer
+    position: sidebar
+    items:
+      - name: Hexo
+        url: https://hexo.io/
+        desc: 快速、简洁且高效的博客框架
+      - name: BearSimple
+        url: https://github.com/Lao5-0ss/typecho-bearsimple
+        desc: 原版 Typecho BearSimple 主题
+
+post:
+  show_tags: true
+  show_options: true
+  lightbox: true
+  copyright: true
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh
+
+controls:
+  back_to_top: true
+  settings_panel: true
+  darkmode: true
+
+footer:
+  word_count: true
+  icp: ""
+  police: ""
+  custom_html: ""

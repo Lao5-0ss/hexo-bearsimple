@@ -1,0 +1,191 @@
+<% if (theme.controls && theme.controls.back_to_top) { %>
+<button id="back-to-top" class="fixed-button" aria-label="返回顶部">
+  <i class="fas fa-chevron-up"></i>
+</button>
+<% } %>
+
+<% if (theme.controls && theme.controls.settings_panel) { %>
+<button id="foot-settings-button" class="fixed-button" aria-label="设置">
+  <i class="fas fa-cogs"></i>
+</button>
+
+<div id="foot-settings-panel" class="foot-settings-panel ignore">
+  <div class="foot-panel-header">
+    <h3>设置</h3>
+    <button id="foot-close-panel" class="foot-close-button" aria-label="关闭">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="foot-panel-content">
+    <% if (theme.controls.darkmode) { %>
+    <div class="foot-setting-item">
+      <div class="foot-setting-label">
+        <i class="fas fa-moon"></i>
+        <span>黑暗模式</span>
+      </div>
+      <div class="bstheme-control-dark">
+        <div class="switch-check">
+          <input type="checkbox" id="darkmode" value="true" name="darkmode">
+          <label class="label" for="darkmode">
+            <span class="slider-check"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <% } %>
+  </div>
+</div>
+<% } %>
+
+<footer id="footer" role="contentinfo" class="break">
+  <% if (theme.sidebar && theme.sidebar.friend_links && theme.sidebar.friend_links.enable && theme.sidebar.friend_links.position === 'footer' && theme.sidebar.friend_links.items && theme.sidebar.friend_links.items.length) { %>
+  <div class="ui small horizontal divided list">
+    友情链接：
+    <% theme.sidebar.friend_links.items.forEach(function(link) { %>
+    <div class="item">
+      <div class="content">
+        <div><a href="<%= link.url %>" title="<%= link.desc || link.name %>" target="_blank" rel="noopener noreferrer"><%= link.name %></a></div>
+      </div>
+    </div>
+    <% }); %>
+  </div>
+  <br>
+  <% } %>
+
+  <% if (theme.footer && theme.footer.custom_html) { %>
+    <%- theme.footer.custom_html %><br>
+  <% } %>
+
+  &copy; <%= new Date().getFullYear() %> <a href="<%- url_for('/') %>"><%= config.title %></a><% if (theme.footer && theme.footer.word_count) { %> （<i class="pencil alternate icon"></i>本站总字数：<%= bs_total_words() %>字）<% } %>
+  <br>
+  Powered by <a href="https://hexo.io/" target="_blank" rel="noopener noreferrer">Hexo</a> &amp; <a href="https://github.com/Lao5-0ss/typecho-bearsimple" target="_blank" rel="noopener noreferrer">BearSimple</a>
+  <% if (theme.footer && (theme.footer.police || theme.footer.icp)) { %>
+  <br>
+  <% if (theme.footer.police) { %><img style="vertical-align: middle;" src="<%- url_for('/assets/images/beian.png') %>" alt="police"> <%= theme.footer.police %><% } %>
+  <% if (theme.footer.police && theme.footer.icp) { %> | <% } %>
+  <% if (theme.footer.icp) { %><img style="vertical-align: middle;" src="<%- url_for('/assets/images/icp.png') %>" alt="icp"> <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"><%= theme.footer.icp %></a><% } %>
+  <% } %>
+</footer>
+
+<script src="<%- url_for('/assets/js/modules/darkmode.js') %>"></script>
+<script src="<%- url_for('/assets/vendors/menu/menu.min.js') %>"></script>
+<script src="<%- url_for('/assets/js/hexo-search.js') %>"></script>
+<% if (theme.post && theme.post.lightbox) { %>
+<script src="<%- url_for('/assets/vendors/fancybox/fancybox.umd.min.js') %>"></script>
+<% } %>
+<% if (theme.sidebar && theme.sidebar.toc && (is_post() || is_page())) { %>
+<script src="<%- url_for('/assets/vendors/menutree/menutree.min.js') %>"></script>
+<% } %>
+
+<script>
+$(document).ready(function () {
+  // SmartMenus init
+  var navbarEl = document.querySelector('#bearnavbar');
+  if (navbarEl && typeof SmartMenus !== 'undefined') {
+    new SmartMenus(navbarEl, {
+      dropdownsShowTrigger: 'mouseover',
+      dropdownsHideTrigger: 'mouseout',
+      dropdownsHideTimeout: '200'
+    });
+    <% if (theme.menu && theme.menu.sticky) { %>
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 0) {
+        navbarEl.classList.add('fixed-top');
+      } else {
+        navbarEl.classList.remove('fixed-top');
+      }
+    });
+    <% } %>
+  }
+
+  // Back to top
+  var backToTopButton = $('#back-to-top');
+  if (backToTopButton.length) {
+    backToTopButton.on('click', function () {
+      $('html, body').animate({ scrollTop: 0 }, 300);
+    });
+    $(window).on('scroll', function () {
+      if ($(window).scrollTop() > 100) {
+        backToTopButton.css('display', 'flex');
+      } else {
+        backToTopButton.css('display', 'none');
+      }
+    });
+  }
+
+  // Settings panel
+  var settingsButton = $('#foot-settings-button');
+  var settingsPanel = $('#foot-settings-panel');
+  var closePanelButton = $('#foot-close-panel');
+  if (settingsButton.length && settingsPanel.length) {
+    settingsButton.on('click', function () {
+      settingsPanel.css('display', 'block');
+    });
+    closePanelButton.on('click', function () {
+      settingsPanel.css('display', 'none');
+    });
+    $(window).on('click', function (event) {
+      if (
+        !$(event.target).closest('#foot-settings-button').length &&
+        !settingsPanel.has(event.target).length &&
+        !$(event.target).is(settingsPanel)
+      ) {
+        settingsPanel.css('display', 'none');
+      }
+    });
+  }
+
+  // Reading progress bar
+  var progressInner = document.querySelector('.read_progress_inner');
+  if (progressInner) {
+    window.addEventListener('scroll', function () {
+      var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      var scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      var pct = scrollHeight > 0 ? Math.min(100, (scrollTop / scrollHeight) * 100) : 0;
+      progressInner.style.width = pct + '%';
+    });
+  }
+
+  // Fancybox lightbox for post images
+  if (typeof Fancybox !== 'undefined') {
+    $('.post-content img').each(function () {
+      var $img = $(this);
+      if (!$img.parent('a').length) {
+        $img.wrap('<a href="' + $img.attr('src') + '" data-fancybox="gallery"></a>');
+      }
+    });
+    Fancybox.bind('[data-fancybox="gallery"]', {});
+  }
+
+  // Copy button for Hexo code blocks
+  $('.post-content figure.highlight').each(function () {
+    var $fig = $(this);
+    var $btn = $('<button class="bs-copy-btn" type="button">复制</button>');
+    $btn.on('click', function () {
+      var codeText = $fig.find('td.code pre').text();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(codeText).then(function () {
+          $btn.text('已复制');
+          setTimeout(function () { $btn.text('复制'); }, 1500);
+        });
+      }
+    });
+    $fig.append($btn);
+  });
+
+  // Sidebar TOC (Menutree)
+  if (typeof Menutree !== 'undefined' && $('.post-content').length && $('#bs_toc_body').find('h1,h2,h3,h4,h5,h6').length) {
+    $('.bsmenutree').show();
+    var defaults = Menutree.DEFAULTS;
+    defaults.title = false;
+    defaults.selector = 'h1,h2,h3,h4,h5,h6';
+    defaults.position = 'sticky';
+    defaults.showCode = false;
+    defaults.stickyHeight = 0;
+    defaults.hasToolbar = false;
+    defaults.parentElement = '#menutree';
+    defaults.articleElement = '#bs_toc_body';
+    new Menutree(defaults);
+  }
+});
+</script>

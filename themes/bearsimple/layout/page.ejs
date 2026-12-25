@@ -1,0 +1,85 @@
+<% if (page.type === 'tags') { %>
+<div class="page-card">
+  <h2><i class="tags icon"></i> <%= page.title || '全部标签' %></h2><br>
+  <div class="tag-page">
+    <div class="tag-cloud" id="tagCloud">
+      <%
+        var idx = 0;
+        site.tags.sort('length', -1).forEach(function(tag) {
+          var hue = (idx * 47) % 360;
+          idx++;
+      %>
+      <a class="tag-card" href="<%- url_for(tag.path) %>" style="--hue: <%= hue %>">
+        <span class="tag-name"><%= tag.name %></span>
+        <span class="tag-count"><%= tag.posts.length %></span>
+      </a>
+      <% }); %>
+    </div>
+  </div>
+</div>
+<% } else if (page.type === '404') { %>
+<div class="page-card">
+  <center>
+    <div class="error-page" style="padding: 40px 0;">
+      <h2 class="post-title">404 - 页面没找到</h2>
+      <p>你想查看的页面已被转移或删除了</p>
+      <p>
+        <a class="ui button" href="<%- url_for('/') %>">返回首页</a>
+      </p>
+    </div>
+  </center>
+</div>
+<% } else { %>
+<div id="bearsimple-scroll">
+  <article class="post">
+    <div class="article-header">
+      <div class="article-title"><%= page.title || '页面' %></div>
+
+      <div class="bsmeta_article-meta">
+        <div class="bsmeta_meta-item">
+          <i class="bsmeta_icon fas fa-user"></i>
+          <span class="bsmeta_label">作者</span>
+          <span class="bsmeta_value">
+            <a class="bsmeta_author" href="<%- url_for('/') %>"><%= page.author || config.author %></a>
+          </span>
+        </div>
+        <div class="bsmeta_meta-item">
+          <i class="bsmeta_icon fas fa-calendar-alt"></i>
+          <span class="bsmeta_label">发布于</span>
+          <span class="bsmeta_value"><%= date(page.date, 'YYYY-MM-DD') %></span>
+        </div>
+      </div>
+
+      <% if (theme.post && theme.post.show_options) { %>
+      <div class="article-actions">
+        <button class="action-btn" id="toggle-menu" type="button">
+          <i class="fas fa-cog"></i> 选项
+        </button>
+        <div class="dropdown-menu" id="dropdown-menu">
+          <button id="article_change_m" type="button"><i class="fas fa-font"></i> 默认字体 <span class="checkmark">✓</span></button>
+          <button id="article_change_k" type="button"><i class="fas fa-font"></i> 思源宋体 <span class="checkmark">✓</span></button>
+          <button id="article_change_xlwk" type="button"><i class="fas fa-font"></i> 霞鹜文楷体 <span class="checkmark">✓</span></button>
+          <div class="divider"></div>
+          <button id="text-size-small" type="button"><i class="fas fa-text-height"></i> 小 <span class="checkmark">✓</span></button>
+          <button id="text-size-medium" type="button"><i class="fas fa-text-height"></i> 中 <span class="checkmark">✓</span></button>
+          <button id="text-size-large" type="button"><i class="fas fa-text-height"></i> 大 <span class="checkmark">✓</span></button>
+        </div>
+      </div>
+      <% } %>
+    </div>
+
+    <% if (theme.post && theme.post.show_options) { %>
+      <%- partial('_partial/post-tools') %>
+    <% } %>
+
+    <div class="post-content" id="post-content">
+      <div id="para">
+        <a id="bs_toc_begin"></a>
+        <div id="bs_toc_body">
+          <%- page.content %>
+        </div>
+      </div>
+    </div>
+  </article>
+</div>
+<% } %>
