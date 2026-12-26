@@ -5,6 +5,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
 
 permissions:
   contents: read
@@ -16,7 +18,47 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  contributions:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      calendar: ${{ steps.fetch.outputs.calendar }}
+      changed: ${{ steps.fetch.outputs.changed }}
+    steps:
+      - name: Read the public GitHub contribution calendar
+        id: fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='{
+            user(login: "Lao5-0ss") {
+              contributionsCollection {
+                contributionCalendar {
+                  weeks { contributionDays { date contributionCount contributionLevel } }
+                }
+              }
+            }
+          }' | jq -ce '
+            [.data.user.contributionsCollection.contributionCalendar.weeks[].contributionDays[]]
+            | select(length >= 365)
+            | {start: .[0].date, days: map([
+                .contributionCount,
+                (.contributionLevel as $level | ["NONE","FIRST_QUARTILE","SECOND_QUARTILE","THIRD_QUARTILE","FOURTH_QUARTILE"] | index($level))
+              ])}
+          ' > calendar.json
+          echo "calendar=$(cat calendar.json)" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] &&
+             curl -fsSL --max-time 15 https://chinavision.cv/contributions.json -o previous.json &&
+             cmp -s calendar.json previous.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: contributions
+    if: needs.contributions.outputs.changed == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -35,7 +77,12 @@ jobs:
         run: npm ci
 
       - name: Generate static site
-        run: npx hexo clean && npx hexo generate
+        env:
+          CALENDAR: ${{ needs.contributions.outputs.calendar }}
+        run: |
+          npx hexo clean
+          npx hexo generate
+          printf '%s\n' "$CALENDAR" > public/contributions.json
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

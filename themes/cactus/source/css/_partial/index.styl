@@ -40,3 +40,85 @@
     margin-bottom: 5px
     p
       display: inline
+
+#contributions
+  .h1
+    margin: 1.25rem 0 .65rem
+
+  .calendar
+    padding: 14px 16px 10px
+    border: 1px solid #3d444d
+    border-radius: 8px
+    background: #0d1117
+    color: #e6edf3
+    font: 12px/1.4 system-ui, sans-serif
+
+  .calendar-scroll
+    overflow-x: auto
+
+  .calendar-grid
+    display: grid
+    min-width: calc(30px + var(--weeks) * 12px)
+    grid-template-columns: 30px repeat(var(--weeks), minmax(9px, 1fr))
+    grid-template-rows: 18px repeat(7, auto)
+    gap: 3px
+    align-items: center
+    font-size: 11px
+    line-height: 9px
+    white-space: nowrap
+
+  .calendar-grid::before
+    content: ""
+    grid-column: 1
+    grid-row: 1 / -1
+    align-self: stretch
+    position: sticky
+    left: 0
+    z-index: 1
+    background: #0d1117
+
+  .calendar-weekday
+    position: sticky
+    left: 0
+    z-index: 2
+
+  [data-level]
+    aspect-ratio: 1
+    border-radius: 2px
+    background: #161b22
+
+  [data-level="1"]
+    background: #033a16
+
+  [data-level="2"]
+    background: #196c2e
+
+  [data-level="3"]
+    background: #2ea043
+
+  [data-level="4"]
+    background: #56d364
+
+  .calendar-grid [data-level]:hover
+    outline: 1px solid #e6edf3
+
+  .calendar-footer, .calendar-scale
+    display: flex
+    align-items: center
+    gap: 4px
+
+  .calendar-footer
+    flex-wrap: wrap
+    justify-content: space-between
+    margin-top: 10px
+    color: #a6b0bc
+
+  .calendar-scale i
+    width: 10px
+
+  @media (max-width: 480px)
+    .calendar
+      padding: 10px
+
+    .calendar-footer
+      font-size: 11px

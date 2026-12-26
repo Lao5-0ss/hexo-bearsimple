@@ -32,6 +32,25 @@
   <% } %>
 </section>
 
+<% if (page.current === 1) { %>
+<section id="contributions" aria-label="GitHub contributions">
+  <span class="h1"><a href="https://github.com/Lao5-0ss">GitHub Contributions</a></span>
+  <div class="calendar" hidden>
+    <div class="calendar-scroll" tabindex="0" role="region" aria-label="Daily contributions">
+      <div class="calendar-grid"></div>
+    </div>
+    <div class="calendar-footer">
+      <span class="calendar-summary"></span>
+      <span class="calendar-scale" aria-hidden="true">Less
+        <% for (let i = 0; i <= 4; i++) { %><i data-level="<%= i %>"></i><% } %>
+        More
+      </span>
+    </div>
+  </div>
+</section>
+<script defer src="<%- url_for('js/contributions.js') %>" data-calendar="<%- url_for('contributions.json') %>"></script>
+<% } %>
+
 <section id="writing">
   <span class="h1"><a href="<%- url_for(theme.nav.articles) %>"><%= __('index.articles') %></a></span>
   <% if (theme.tags_overview && site.tags.length) { %>
