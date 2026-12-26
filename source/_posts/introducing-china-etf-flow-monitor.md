@@ -1,5 +1,5 @@
 ---
-title: "Introducing the China ETF Flow Monitor"
+title: "A Small Tool for Tracking China ETF Flows"
 date: 2026-12-26 15:05:00
 categories: [Projects]
 tags: [ETF, China Markets, Market Data]

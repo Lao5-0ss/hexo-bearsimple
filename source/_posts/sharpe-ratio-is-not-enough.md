@@ -1,5 +1,5 @@
 ---
-title: "The Sharpe Ratio Is Not Enough"
+title: "On the Sharpe Ratio"
 date: 2026-12-25 16:55:00
 categories:
   - Risk Management

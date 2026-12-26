@@ -1,5 +1,5 @@
 ---
-title: "Deep Learning Needs Market Structure"
+title: "Market Structure and Deep Learning"
 date: 2026-12-25 16:50:00
 categories:
   - Deep Learning

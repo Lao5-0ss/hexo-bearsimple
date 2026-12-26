@@ -1,5 +1,5 @@
 ---
-title: "Your Cross-Validation Is Leaking: Purging, Embargoes, and Honest Backtests"
+title: "Notes on Purged Cross-Validation"
 date: 2026-12-26 00:01:00
 categories:
   - Quantitative Research
