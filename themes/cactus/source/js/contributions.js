@@ -54,7 +54,6 @@
   grid.addEventListener('pointerleave', () => { summary.textContent = totalText })
 
   async function refresh() {
-    if (document.hidden) return
     try {
       const response = await fetch(url, { cache: 'no-cache' })
       if (!response.ok) return
@@ -68,6 +67,5 @@
   }
 
   refresh()
-  document.addEventListener('visibilitychange', refresh)
-  setInterval(refresh, 5 * 60 * 1000)
+  setInterval(refresh, 24 * 60 * 60 * 1000)
 })()
