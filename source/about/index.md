@@ -3,14 +3,12 @@ title: About
 date: 2026-12-25 00:00:00
 ---
 
-**China Vision** is a startup using deep learning to explore a fundamental question: *to what extent can we uncover genuine patterns in datasets with a low signal-to-noise ratio and limited data?*
+**China Vision** is a research startup. We use deep learning to study which patterns in financial data persist as markets change.
 
-We chose the equity market—a noisy, reflexive environment—as our research domain, with a particular focus on China's A-share market: an opaque, manipulation-prone arena that has intimidated even the most renowned global investment institutions.
+Our work focuses on China’s A-share market. A trading signal can appear reliable across thousands of observations, yet all of them may come from a single market regime. We ask whether the signal holds up when that regime ends.
 
-We seek to understand whether high-dimensional structural invariants still persist beneath such severe style drift, and whether deep learning can maximize the **Mutual Information** extracted between observed data and target signals—approaching the **Information-Theoretic Limit**.
+How much do past prices and trading volumes tell us about future returns? The mutual information between these inputs and future returns sets an information-theoretic limit on what a model can extract from them. We study how much of that information a model can recover from a short trading history.
 
-We believe that the challenge of extracting reliable knowledge from scarce and noisy data is fundamental to scientific discovery.
+The same problem arises beyond finance. An engineer may have years of sensor readings but only a handful of recorded failures. An astronomer may see a rare event just once.
 
-Should we succeed, the methodologies we develop could extend far beyond financial markets, finding applications in industrial systems, agriculture, astronomy, disaster prevention, and many other fields.
-
-Our ultimate ambition is to expand the boundaries of what humanity can learn from limited observations of a complex and uncertain world.
+Our long-term goal is to develop methods that help us draw reliable conclusions from a small number of noisy observations.

@@ -1,8 +1,21 @@
 #about
+  display: flex
+  align-items: center
+  gap: .75rem
   padding-left: $logo-width + 20px
 
   p
     margin: 0
+    text-wrap: balance
+
+  @media (max-width: 389px)
+    p
+      font-size: 13px
+
+  .social-links
+    display: flex
+    gap: .75rem
+    font-size: 1rem
 
 #writing
   .h1

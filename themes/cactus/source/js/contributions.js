@@ -57,13 +57,13 @@
   async function refresh() {
     try {
       const response = await fetch(url, { cache: 'no-cache' })
-      if (!response.ok) return
+      if (!response.ok) throw new Error('Calendar request failed')
       const data = await response.text()
       if (data === previous) return
       render(JSON.parse(data))
       previous = data
     } catch {
-      // Keep the last calendar or the profile link if the site is offline.
+      if (!previous) summary.textContent = 'Activity unavailable'
     }
   }
 
