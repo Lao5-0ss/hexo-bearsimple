@@ -15,7 +15,7 @@ date: 2026-12-27 15:01:48
 
 A weak earthquake can leave a trace at hundreds of points along a single fibre-optic cable. A piece of news that changes the value of a company may first appear in the price of just one stock.
 
-That difference came to mind as we read [Shi et al. (2025)](https://doi.org/10.1029/2024JB029728) on earthquake detection off the coast of Alaska. Their study gave us a way to frame a question about an earlier experiment in China’s A-share market. If a model learns to discount an unusual observation, how can we tell whether it has discarded an error or the first sign of something important?
+That difference came to mind as we read [Shi et al. (2025)](https://doi.org/10.1029/2024JB029728) on earthquake detection off the coast of Alaska, published in February 2025. Their study gave us a way to frame a question about an experiment we ran in the second half of 2025 in China’s A-share market. If a model learns to discount an unusual observation, how can we tell whether it has discarded an error or the first sign of something important?
 
 ## What the cable gives us
 
