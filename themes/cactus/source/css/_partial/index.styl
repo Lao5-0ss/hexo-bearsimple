@@ -23,6 +23,23 @@
       color: $color-meta
       font-size: 14px
 
+  .post-more
+    margin-top: 1rem
+
+    a
+      color: $color-accent-1
+      background: none
+      text-decoration: none
+      letter-spacing: .01em
+      font-weight: 700
+      font-style: normal
+      font-size: 1em
+
+      antialias()
+
+      &:hover
+        underline(5px, $color-link)
+
 @media (min-width: 480px)
   .post-list
     .post-item
