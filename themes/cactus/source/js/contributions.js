@@ -44,14 +44,15 @@
     grid.replaceChildren(cells)
     totalText = total.toLocaleString('en-US') + ' contributions in the last year'
     summary.textContent = totalText
-    calendar.hidden = false
     if (!previous) scroll.scrollLeft = scroll.scrollWidth
   }
 
   grid.addEventListener('pointerover', event => {
-    summary.textContent = event.target.title || totalText
+    if (totalText) summary.textContent = event.target.title || totalText
   })
-  grid.addEventListener('pointerleave', () => { summary.textContent = totalText })
+  grid.addEventListener('pointerleave', () => {
+    if (totalText) summary.textContent = totalText
+  })
 
   async function refresh() {
     try {

@@ -74,15 +74,25 @@
     overflow-x: auto
 
   .calendar-grid
+    // Reserve the month header and all seven rows before the JSON arrives.
+    --weeks: 53
     display: grid
     min-width: calc(30px + var(--weeks) * 12px)
     grid-template-columns: 30px repeat(var(--weeks), minmax(9px, 1fr))
-    grid-template-rows: 18px repeat(7, auto)
+    grid-template-rows: 18px repeat(7, 9px)
     gap: 3px
     align-items: center
     font-size: 11px
     line-height: 9px
     white-space: nowrap
+
+    &:empty::after
+      content: ""
+      grid-column: 2 / -1
+      grid-row: 2 / -1
+      align-self: stretch
+      background-image: linear-gradient(to right, transparent 9px, #0d1117 9px), linear-gradient(#161b22 9px, transparent 9px)
+      background-size: 12px 12px
 
   .calendar-grid::before
     content: ""
@@ -125,7 +135,6 @@
     gap: 4px
 
   .calendar-footer
-    flex-wrap: wrap
     justify-content: space-between
     margin-top: 10px
     color: #a6b0bc
@@ -139,3 +148,8 @@
 
     .calendar-footer
       font-size: 11px
+
+  @media (max-width: 410px)
+    .calendar-footer
+      flex-direction: column
+      align-items: flex-start
