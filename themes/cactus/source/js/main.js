@@ -67,22 +67,20 @@ $(document).ready(function() {
       });
     }
 
-    /**
-     * Show mobile navigation menu after scrolling upwards,
-     * hide it again after scrolling downwards.
-     */
-    if ($( "#footer-post").length) {
-      var lastScrollTop = 0;
+    var mobileFooter = $("#footer-post");
+    if (mobileFooter.length) {
+      var lastScrollTop = $(window).scrollTop();
+      // Show the toolbar on entry, including pages restored from Safari's cache.
+      $(window).on("pageshow", function() {
+        lastScrollTop = $(window).scrollTop();
+        mobileFooter.show();
+      });
+
       $(window).on("scroll", function() {
         var topDistance = $(window).scrollTop();
 
-        if (topDistance > lastScrollTop){
-          // downscroll -> show menu
-          $("#footer-post").hide();
-        } else {
-          // upscroll -> hide menu
-          $("#footer-post").show();
-        }
+        // Ignore small downward shifts and rubber-band scrolling near the top.
+        mobileFooter.toggle(topDistance <= 100 || topDistance <= lastScrollTop);
         lastScrollTop = topDistance;
 
         // close all submenu"s on scroll
