@@ -28,7 +28,6 @@
   .post-actions, ul
     display: flex
     justify-content: center
-    gap: 1rem
 
   .post-actions
     direction: ltr
@@ -39,7 +38,6 @@
       display: inline-flex
       align-items: center
       justify-content: center
-      gap: .4rem
       min-height: 44px
       min-width: 44px
 
@@ -50,6 +48,13 @@
 
   ul
     flex-wrap: wrap
+
+  #post-share a
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 48px
+    height: 48px
 
   .post-panel
     display: none
@@ -71,6 +76,12 @@
     .toc-number
       display: none
 
+// Keep the 11 share targets in two balanced rows on phones.
+@media screen and (max-width: 559px)
+  #post-share ul
+    max-width: 288px
+    margin: 0 auto
+
 @media screen and (max-width: 900px)
   #post-tools .post-actions .adjacent
     display: none
@@ -78,6 +89,15 @@
 @media screen and (max-width: 1199px)
   #post-tools.is-hidden
     display: none
+
+  // Safari on iOS 13 ignores gap in flex containers.
+  #post-tools .post-actions
+    a, button
+      flex: 1 1 0%
+      max-width: 9rem
+
+    button i, a:not(.adjacent) i
+      margin-right: .5rem
 
   .post-page #footer
     position: static
@@ -102,7 +122,6 @@
 
     .post-actions
       justify-content: flex-end
-      gap: 0
       min-height: auto
 
       [aria-controls="post-toc"], span
