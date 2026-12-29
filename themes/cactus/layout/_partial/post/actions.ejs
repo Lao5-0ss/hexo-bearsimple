@@ -1,0 +1,30 @@
+<% const tocHTML = toc(page.content) %>
+<aside id="post-tools">
+  <div class="post-actions">
+    <% if (page.prev) { %>
+      <a class="adjacent" href="<%- url_for(page.prev.path) %>" aria-label="<%= __('post.desktop.previous') %>" title="<%= page.prev.title %>"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a>
+    <% } %>
+    <% if (page.next) { %>
+      <a class="adjacent" href="<%- url_for(page.next.path) %>" aria-label="<%= __('post.desktop.next') %>" title="<%= page.next.title %>"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+    <% } %>
+    <% if (tocHTML) { %>
+      <button type="button" aria-controls="post-toc" aria-expanded="false">
+        <i class="fa-solid fa-list" aria-hidden="true"></i> <%= __('post.mobile.toc') %>
+      </button>
+    <% } %>
+    <button type="button" aria-controls="post-share" aria-expanded="false" aria-label="<%= __('post.desktop.share') %>" title="<%= __('post.desktop.share') %>">
+      <i class="fa-solid fa-share-alt" aria-hidden="true"></i> <span><%= __('post.mobile.share') %></span>
+    </button>
+    <a href="#" aria-label="<%= __('post.desktop.back_to_top') %>" title="<%= __('post.desktop.back_to_top') %>">
+      <i class="fa-solid fa-chevron-up" aria-hidden="true"></i> <span><%= __('post.mobile.back_to_top') %></span>
+    </a>
+  </div>
+  <div id="post-share" class="post-panel">
+    <%- partial('_partial/post/share', { icon_class_name: 'fa-lg' }) %>
+  </div>
+  <% if (tocHTML) { %>
+    <nav id="post-toc" class="post-panel" aria-label="<%= __('post.mobile.toc') %>">
+      <%- tocHTML %>
+    </nav>
+  <% } %>
+</aside>

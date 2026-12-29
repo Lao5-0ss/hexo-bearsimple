@@ -1,0 +1,132 @@
+.post-page #header
+  margin-bottom: 2rem
+
+#post-tools
+  position: fixed
+  z-index: 100
+  right: 0
+  bottom: 0
+  left: 0
+  display: flex
+  flex-direction: column-reverse
+  padding-bottom: env(safe-area-inset-bottom, 0px)
+  border-top: 1px solid $color-border
+  background: $color-footer-mobile-1
+
+  a, button
+    padding: 0
+    border: 0
+    background: none
+    color: $color-accent-1
+    text-decoration: none
+    font: inherit
+    cursor: pointer
+
+    &:hover, &[aria-expanded="true"]
+      color: $color-link
+
+  .post-actions, ul
+    display: flex
+    justify-content: center
+    gap: 1rem
+
+  .post-actions
+    direction: ltr
+    align-items: center
+    min-height: 3.5rem
+
+    a, button
+      display: inline-flex
+      align-items: center
+      justify-content: center
+      gap: .4rem
+      min-height: 44px
+      min-width: 44px
+
+  ul, ol
+    margin: 0
+    padding: 0
+    list-style: none
+
+  ul
+    flex-wrap: wrap
+
+  .post-panel
+    display: none
+    overflow: auto
+    max-height: 60vh
+    padding: 1rem
+    background: $color-footer-mobile-2
+
+    &.is-open
+      display: block
+
+  #post-toc
+    overflow-wrap: anywhere
+    line-height: 2
+
+    ol ol
+      padding-left: 1rem
+
+    .toc-number
+      display: none
+
+@media screen and (max-width: 900px)
+  #post-tools .post-actions .adjacent
+    display: none
+
+@media screen and (max-width: 1199px)
+  #post-tools.is-hidden
+    display: none
+
+  .post-page #footer
+    position: static
+    margin-top: auto
+    padding-top: 2rem
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+
+@media screen and (min-width: 1200px)
+  #post-tools
+    top: 4rem
+    right: 1rem
+    bottom: auto
+    left: auto
+    flex-direction: column
+    width: "calc(50% - %s - 1rem)" % ($page-width / 2)
+    max-width: 18rem
+    max-height: calc(100vh - 5rem)
+    padding: 0
+    border: 0
+    background: none
+    text-align: right
+
+    .post-actions
+      justify-content: flex-end
+      gap: 0
+      min-height: auto
+
+      [aria-controls="post-toc"], span
+        display: none
+
+    .post-panel
+      max-height: none
+      padding: .75rem
+      background: none
+
+    #post-toc
+      display: block
+      font-size: .8rem
+      line-height: 1.5
+
+      li
+        margin-bottom: .6rem
+
+      a
+        color: $color-meta
+
+        &:hover
+          color: $color-link
+
+@media print
+  #post-tools
+    display: none

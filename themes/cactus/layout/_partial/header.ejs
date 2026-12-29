@@ -16,13 +16,17 @@
     <% } %>
   <% } %>
     <div id="title">
-      <h1 class="p-name"><%= config.title %></h1>
+      <% if (is_post()) { %>
+        <div class="h1 p-name"><%= config.title %></div>
+      <% } else { %>
+        <h1 class="p-name"><%= config.title %></h1>
+      <% } %>
     </div>
   </a>
   <div id="nav">
     <ul>
       <li class="icon">
-        <a href="#" aria-label="<%- __('icons.menu') %>"><i class="fa-solid fa-bars fa-2x"></i></a>
+        <a href="#" aria-label="<%- __('icons.menu') %>" aria-expanded="false"><i class="fa-solid fa-bars fa-2x"></i></a>
       </li>
       <% for (var i in theme.nav) { %><!--
      --><li><a href="<%- url_for(theme.nav[i]) %>"><%= __('nav.'+i).replace("nav.", "") %></a></li><!--
