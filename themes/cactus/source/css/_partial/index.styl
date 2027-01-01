@@ -1,7 +1,6 @@
 #about
   display: flex
   align-items: center
-  gap: .75rem
   padding-left: $logo-width + 20px
 
   p
@@ -14,8 +13,14 @@
 
   .social-links
     display: flex
-    gap: .75rem
     font-size: 1rem
+
+    .icon
+      display: flex
+      align-items: center
+
+  p + .social-links, .icon + .icon
+    margin-left: .75rem
 
 #writing
   .h1

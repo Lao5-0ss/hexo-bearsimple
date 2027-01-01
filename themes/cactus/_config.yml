@@ -23,7 +23,7 @@ nav:
 # Links to your social media accounts.
 # The 'icon' keys should correspond to Fontawesome icon names
 # (see https://fontawesome.com/icons?d=gallery&s=brands);
-# only 'mail' is an exception.
+# 'mail', 'rss' and 'x-twitter' have custom rendering.
 # You can optionally add a 'label' key to set the title attribute on the link. 
 # 'icon' value will be used as title when 'label' is missing.
 social_links:
@@ -31,6 +31,10 @@ social_links:
     icon: linkedin
     link: https://www.linkedin.com/company/china-vision-cv/
     label: China Vision on LinkedIn
+  -
+    icon: x-twitter
+    link: https://x.com/Hao_chinavision
+    label: "@Hao_chinavision on X"
 
 # Customize the overview with displaying a tagcloud on the index page.
 # Options: https://hexo.io/docs/helpers.html#tagcloud
